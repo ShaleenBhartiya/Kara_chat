@@ -4,71 +4,154 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Apple-inspired base styles */
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.5;
+  }
+}
+
 @layer components {
-	.btn {
-		@apply inline-flex flex-shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap outline-none transition-all focus:ring disabled:cursor-default;
-	}
+  .btn {
+    @apply inline-flex flex-shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap outline-none transition-all focus:ring disabled:cursor-default rounded-xl;
+  }
 
-	.active-model {
-		@apply border-black dark:border-white;
-	}
+  .btn-primary {
+    @apply bg-gradient-to-b from-gray-900 to-gray-950 text-white shadow-sm hover:shadow-md active:shadow-sm dark:from-gray-100 dark:to-gray-200 dark:text-gray-900;
+  }
 
-	.file-hoverable {
-		@apply hover:bg-gray-500/10;
-	}
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-900 shadow-sm hover:shadow-md active:shadow-sm dark:bg-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700;
+  }
 
-	.base-tool {
-		@apply flex h-[1.6rem] items-center gap-[.2rem] whitespace-nowrap border border-transparent text-xs outline-none transition-all focus:outline-none active:outline-none dark:hover:text-gray-300 sm:hover:text-purple-600;
-	}
+  .active-model {
+    @apply border-black dark:border-white;
+  }
 
-	.active-tool {
-		@apply rounded-full !border-purple-200 bg-purple-100 pl-1 pr-2 text-purple-600 hover:text-purple-600 dark:!border-purple-700 dark:bg-purple-600/40 dark:text-purple-200;
-	}
+  .file-hoverable {
+    @apply hover:bg-gray-500/10;
+  }
+
+  .base-tool {
+    @apply flex h-[1.6rem] items-center gap-[.2rem] whitespace-nowrap border border-transparent text-xs outline-none transition-all focus:outline-none active:outline-none dark:hover:text-gray-300 sm:hover:text-purple-600;
+  }
+
+  .active-tool {
+    @apply rounded-full !border-purple-200 bg-purple-100 pl-1 pr-2 text-purple-600 hover:text-purple-600 dark:!border-purple-700 dark:bg-purple-600/40 dark:text-purple-200;
+  }
+
+  /* Apple-inspired card component */
+  .card {
+    @apply bg-white/80 backdrop-blur-xl bg-clip-padding border border-gray-200/60 rounded-xl shadow-sm transition-all duration-200 hover:shadow-md dark:bg-gray-900/80 dark:border-gray-700/60;
+  }
+
+  /* Apple-inspired input */
+  .input {
+    @apply w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-transparent transition-all duration-200 dark:bg-gray-800/80 dark:border-gray-700 dark:text-gray-100 dark:placeholder:text-gray-500 backdrop-blur-sm;
+  }
+
+  /* Apple-inspired message bubble */
+  .message-bubble {
+    @apply rounded-2xl px-4 py-3 max-w-[85%] break-words;
+  }
+
+  .user-message {
+    @apply bg-black text-white self-end dark:bg-gray-50 dark:text-gray-900;
+  }
+
+  .assistant-message {
+    @apply bg-gray-100 text-gray-900 dark:bg-gray-800/80 dark:text-gray-100;
+  }
+
+  /* Apple-inspired sidebar */
+  .sidebar {
+    @apply bg-white/70 backdrop-blur-xl bg-clip-padding border-r border-gray-200/60 dark:bg-gray-900/70 dark:border-gray-700/60;
+  }
+
+  /* Apple-inspired chat container */
+  .chat-container {
+    @apply bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-900;
+  }
+
+  /* Apple-inspired button styles */
+  .send-button {
+    @apply rounded-full h-10 w-10 flex items-center justify-center shadow-sm transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600;
+  }
+
+  .send-button-enabled {
+    @apply bg-gradient-to-b from-gray-900 to-gray-950 text-white dark:from-gray-100 dark:to-gray-200 dark:text-gray-900;
+  }
+
+  .send-button-disabled {
+    @apply bg-gray-200 text-gray-400 dark:bg-gray-700 dark:text-gray-500;
+  }
+  
+  /* Apple-inspired text styles */
+  .text-display {
+    @apply text-5xl font-semibold tracking-tight;
+  }
+  
+  .text-headline {
+    @apply text-2xl font-semibold;
+  }
+  
+  .text-title {
+    @apply text-lg font-semibold;
+  }
+  
+  .text-body {
+    @apply text-base font-normal;
+  }
+  
+  .text-caption {
+    @apply text-sm font-normal text-gray-500 dark:text-gray-400;
+  }
 }
 
 @layer utilities {
-	/* your existing utilities */
-	.scrollbar-custom {
-		@apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-black/10 scrollbar-thumb-rounded-full scrollbar-w-1 hover:scrollbar-thumb-black/20 dark:scrollbar-thumb-white/10 dark:hover:scrollbar-thumb-white/20;
-	}
+  /* Apple-inspired scrollbar */
+  .scrollbar-custom {
+    @apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300/50 scrollbar-thumb-rounded-full scrollbar-w-1.5 hover:scrollbar-thumb-gray-400/70 dark:scrollbar-thumb-gray-600/50 dark:hover:scrollbar-thumb-gray-500/70;
+  }
 
-	/* Rounded top/bottom caps for vertical scrollbars (Chrome/Edge/Safari) */
-	.scrollbar-custom::-webkit-scrollbar-track {
-		@apply rounded-full bg-clip-padding; /* clip bg to padding so caps look round */
-		/* space for the end caps — tweak with Tailwind spacing */
-		border-top: theme("spacing.2") solid transparent; /* 0.5rem */
-		border-bottom: theme("spacing.2") solid transparent; /* 0.5rem */
-	}
+  /* Rounded top/bottom caps for vertical scrollbars (Chrome/Edge/Safari) */
+  .scrollbar-custom::-webkit-scrollbar-track {
+    @apply rounded-full bg-clip-padding; /* clip bg to padding so caps look round */
+    /* space for the end caps — tweak with Tailwind spacing */
+    border-top: theme("spacing.2") solid transparent; /* 0.5rem */
+    border-bottom: theme("spacing.2") solid transparent; /* 0.5rem */
+  }
 
-	/* Rounded left/right caps for horizontal scrollbars */
-	.scrollbar-custom::-webkit-scrollbar-track:horizontal {
-		@apply rounded-full bg-clip-padding;
-		border-left: theme("spacing.2") solid transparent;
-		border-right: theme("spacing.2") solid transparent;
-		border-top-width: 0;
-		border-bottom-width: 0;
-	}
+  /* Rounded left/right caps for horizontal scrollbars */
+  .scrollbar-custom::-webkit-scrollbar-track:horizontal {
+    @apply rounded-full bg-clip-padding;
+    border-left: theme("spacing.2") solid transparent;
+    border-right: theme("spacing.2") solid transparent;
+    border-top-width: 0;
+    border-bottom-width: 0;
+  }
 
-	.no-scrollbar {
-		@apply [-ms-overflow-style:none] [scrollbar-width:none] [&::-ms-scrollbar]:hidden [&::-webkit-scrollbar]:hidden;
-	}
+  .no-scrollbar {
+    @apply [-ms-overflow-style:none] [scrollbar-width:none] [&::-ms-scrollbar]:hidden [&::-webkit-scrollbar]:hidden;
+  }
 
-	/* .scrollbar-custom {
-		@apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-black/10 scrollbar-thumb-rounded-full scrollbar-w-1 hover:scrollbar-thumb-black/20 dark:scrollbar-thumb-white/10 dark:hover:scrollbar-thumb-white/20;
-	} */
-	.prose hr {
-		@apply my-4;
-	}
+  /* .scrollbar-custom {
+    @apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-black/10 scrollbar-thumb-rounded-full scrollbar-w-1 hover:scrollbar-thumb-black/20 dark:scrollbar-thumb-white/10 dark:hover:scrollbar-thumb-white/20;
+  } */
+  .prose hr {
+    @apply my-4;
+  }
 
-	.prose strong {
-		@apply font-medium;
-	}
+  .prose strong {
+    @apply font-medium;
+  }
 
-	.prose pre {
-		@apply border-[0.5px] bg-white text-gray-600 dark:border-gray-700 dark:!bg-gray-900 dark:bg-inherit dark:text-inherit;
-	}
+  .prose pre {
+    @apply border-[0.5px] bg-white text-gray-600 dark:border-gray-700 dark:!bg-gray-900 dark:bg-inherit dark:text-inherit;
+  }
 }
 
 .katex-display {
-	overflow: auto hidden;
+  overflow: auto hidden;
 }

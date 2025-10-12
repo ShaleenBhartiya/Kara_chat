@@ -129,11 +129,11 @@
 		onkeydown={() => (isTapped = !isTapped)}
 	>
 		<MessageAvatar
-			classNames="mt-5 size-3.5 flex-none select-none rounded-full shadow-lg max-sm:hidden"
+			classNames="mt-5 size-3.5 flex-none select-none rounded-full shadow-sm max-sm:hidden"
 			animating={isLast && loading}
 		/>
 		<div
-			class="relative flex min-w-[60px] flex-col gap-2 break-words rounded-2xl border border-gray-100 bg-gradient-to-br from-gray-50 px-5 py-3.5 text-gray-600 prose-pre:my-2 dark:border-gray-800 dark:from-gray-800/80 dark:text-gray-300"
+			class="relative flex min-w-[60px] flex-col gap-2 break-words rounded-2xl bg-gray-100/50 backdrop-blur-sm px-5 py-4 text-gray-700 prose-pre:my-2 dark:bg-gray-800/50 dark:text-gray-300 border border-gray-200/60 dark:border-gray-700/60 shadow-sm"
 		>
 			{#if message.files?.length}
 				<div class="flex h-fit flex-wrap gap-x-5 gap-y-2">
@@ -257,7 +257,7 @@
 	<div
 		class="group relative {alternatives.length > 1 && editMsdgId === null
 			? 'mb-7'
-			: ''} w-full items-start justify-start gap-4 max-sm:text-sm"
+			: ''} w-full items-start justify-end gap-4 max-sm:text-sm"
 		data-message-id={message.id}
 		data-message-type="user"
 		role="presentation"
@@ -266,7 +266,7 @@
 	>
 		<div class="flex w-full flex-col gap-2">
 			{#if message.files?.length}
-				<div class="flex w-fit gap-4 px-5">
+				<div class="flex w-fit gap-4 px-5 ml-auto">
 					{#each message.files as file}
 						<UploadedFile {file} canClose={false} />
 					{/each}
@@ -275,11 +275,11 @@
 
 			<div class="flex w-full flex-row flex-nowrap">
 				{#if !editMode}
-					<p
-						class="disabled w-full appearance-none whitespace-break-spaces text-wrap break-words bg-inherit px-5 py-3.5 text-gray-500 dark:text-gray-400"
+					<div
+						class="disabled w-full appearance-none whitespace-break-spaces text-wrap break-words bg-black text-white px-5 py-4 rounded-2xl max-w-[85%] ml-auto dark:bg-gray-200 dark:text-gray-900"
 					>
 						{message.content.trim()}
-					</p>
+					</div>
 				{:else}
 					<form
 						class="mt-3 flex w-full flex-col"
@@ -291,7 +291,7 @@
 						}}
 					>
 						<textarea
-							class="w-full whitespace-break-spaces break-words rounded-xl bg-gray-100 px-5 py-3.5 text-gray-500 *:h-max focus:outline-none dark:bg-gray-800 dark:text-gray-400"
+							class="w-full whitespace-break-spaces break-words rounded-2xl bg-gray-100 px-5 py-4 text-gray-500 *:h-max focus:outline-none dark:bg-gray-800 dark:text-gray-400 border border-gray-200/60 dark:border-gray-700/60 shadow-sm"
 							rows="5"
 							bind:this={editContentEl}
 							value={message.content.trim()}
@@ -301,18 +301,14 @@
 						<div class="flex w-full flex-row flex-nowrap items-center justify-center gap-2 pt-2">
 							<button
 								type="submit"
-								class="btn rounded-lg px-3 py-1.5 text-sm
-                                {loading
-									? 'bg-gray-300 text-gray-400 dark:bg-gray-700 dark:text-gray-600'
-									: 'bg-gray-200 text-gray-600 hover:text-gray-800   focus:ring-0 dark:bg-gray-800 dark:text-gray-300 dark:hover:text-gray-200'}
-								"
+								class="btn rounded-lg px-4 py-2 text-sm bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 focus:ring-0 shadow-sm"
 								disabled={loading}
 							>
-								Send
+								Update
 							</button>
 							<button
 								type="button"
-								class="btn rounded-sm p-2 text-sm text-gray-400 hover:text-gray-500 focus:ring-0 dark:text-gray-400 dark:hover:text-gray-300"
+								class="btn rounded-lg px-4 py-2 text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 focus:ring-0 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
 								onclick={() => {
 									editMsdgId = null;
 								}}
@@ -323,7 +319,7 @@
 					</form>
 				{/if}
 			</div>
-			<div class="absolute -bottom-4 ml-3.5 flex w-full gap-1.5">
+			<div class="absolute -bottom-4 right-3.5 flex w-full justify-end gap-1.5">
 				{#if alternatives.length > 1 && editMsdgId === null}
 					<Alternatives
 						{message}
@@ -334,7 +330,7 @@
 				{/if}
 				{#if (alternatives.length > 1 && editMsdgId === null) || (!loading && !editMode)}
 					<button
-						class="hidden cursor-pointer items-center gap-1 rounded-md border border-gray-200 px-1.5 py-0.5 text-xs text-gray-400 group-hover:flex hover:flex hover:text-gray-500 dark:border-gray-700 dark:text-gray-400 dark:hover:text-gray-300 lg:-right-2"
+						class="hidden cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-xs text-gray-400 group-hover:flex hover:flex hover:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300 bg-gray-100/60 hover:bg-gray-200/70 dark:bg-gray-800/60 dark:hover:bg-gray-700/70 transition-all duration-200"
 						title="Edit"
 						type="button"
 						onclick={() => (editMsdgId = message.id)}

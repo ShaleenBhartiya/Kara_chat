@@ -483,24 +483,20 @@
 					e.preventDefault();
 					handleSubmit();
 				}}
-				class={{
-					"relative flex w-full max-w-4xl flex-1 items-center rounded-xl border bg-gray-100 dark:border-gray-700 dark:bg-gray-800": true,
-					"opacity-30": isReadOnly,
-					"max-sm:mb-4": focused && isVirtualKeyboard(),
-				}}
+				class="relative flex w-full max-w-4xl flex-1 items-center rounded-2xl border bg-white/80 backdrop-blur-xl bg-clip-padding border-gray-200/60 dark:border-gray-700/60 dark:bg-gray-900/80 shadow-sm transition-all duration-200 hover:shadow-md focus-within:shadow-md focus-within:border-gray-300 dark:focus-within:border-gray-600"
 			>
 				{#if onDrag && isFileUploadEnabled}
 					<FileDropzone bind:files bind:onDrag mimeTypes={activeMimeTypes} />
 				{:else}
 					<div
-						class="flex w-full flex-1 rounded-xl border-none bg-transparent"
+						class="flex w-full flex-1 rounded-2xl border-none bg-transparent px-4 py-3"
 						class:paste-glow={pastedLongContent}
 					>
 						{#if lastIsError}
 							<ChatInput value="Sorry, something went wrong. Please try again." disabled={true} />
 						{:else}
 							<ChatInput
-								placeholder={isReadOnly ? "This conversation is read-only." : "Ask anything"}
+								placeholder={isReadOnly ? "This conversation is read-only." : "Message ChatUI..."}
 								{loading}
 								bind:value={message}
 								bind:files
@@ -517,30 +513,25 @@
 							<StopGeneratingBtn
 								onClick={() => onstop?.()}
 								showBorder={true}
-								classNames="absolute bottom-2 right-2 size-7 self-end rounded-full border bg-white text-black shadow transition-none dark:border-transparent dark:bg-gray-600 dark:text-white"
+								classNames="send-button bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200 size-9 self-end rounded-full"
 							/>
 						{:else}
 							<button
-								class="btn absolute bottom-2 right-2 size-7 self-end rounded-full border bg-white text-black shadow transition-none enabled:hover:bg-white enabled:hover:shadow-inner dark:border-transparent dark:bg-gray-600 dark:text-white dark:hover:enabled:bg-black {!message ||
-								isReadOnly
-									? ''
-									: '!bg-black !text-white dark:!bg-white dark:!text-black'}"
+								class="send-button m-1.5 flex items-center justify-center {message && !isReadOnly ? 'send-button-enabled' : 'send-button-disabled'}"
 								disabled={!message || isReadOnly}
 								type="submit"
 								aria-label="Send message"
 								name="submit"
 							>
 								<svg
-									width="1em"
-									height="1em"
-									viewBox="0 0 32 32"
+									width="1.2em"
+									height="1.2em"
+									viewBox="0 0 24 24"
 									fill="none"
 									xmlns="http://www.w3.org/2000/svg"
 								>
 									<path
-										fill-rule="evenodd"
-										clip-rule="evenodd"
-										d="M17.0606 4.23197C16.4748 3.64618 15.525 3.64618 14.9393 4.23197L5.68412 13.4871C5.09833 14.0729 5.09833 15.0226 5.68412 15.6084C6.2699 16.1942 7.21965 16.1942 7.80544 15.6084L14.4999 8.91395V26.7074C14.4999 27.5359 15.1715 28.2074 15.9999 28.2074C16.8283 28.2074 17.4999 27.5359 17.4999 26.7074V8.91395L24.1944 15.6084C24.7802 16.1942 25.7299 16.1942 26.3157 15.6084C26.9015 15.0226 26.9015 14.0729 26.3157 13.4871L17.0606 4.23197Z"
+										d="M3.4707 3.41422C3.08021 3.02374 2.44705 3.02374 2.05657 3.41422C1.66609 3.8047 1.66609 4.43786 2.05657 4.82834L9.25661 12.0284L2.05657 19.2284C1.66609 19.6189 1.66609 20.2521 2.05657 20.6425C2.44705 21.033 3.08021 21.033 3.4707 20.6425L10.6707 13.4425L11.0283 13.0849L10.6707 12.7273L3.4707 5.52732L21.4707 5.52732C22.023 5.52732 22.4707 5.07958 22.4707 4.52732C22.4707 3.97506 22.023 3.52732 21.4707 3.52732L3.4707 3.52732L3.4707 3.41422Z"
 										fill="currentColor"
 									/>
 								</svg>
